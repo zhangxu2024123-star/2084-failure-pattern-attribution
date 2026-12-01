@@ -1,0 +1,170 @@
+{
+ "month": "M-2026-12",
+ "generated_at": "2026-12-01T02:11:36+00:00",
+ "generated_by": "failures.cli",
+ "meta": {
+  "embedder": "deterministic",
+  "cluster_backend": "sklearn.HDBSCAN",
+  "min_cluster_size": 5,
+  "align_threshold": 0.85,
+  "prompt_version": "v1.2",
+  "naming_backend": "mock"
+ },
+ "totals": {
+  "cases": 200,
+  "clusters": 7,
+  "noise": 0
+ },
+ "patterns": [
+  {
+   "rank": 1,
+   "pattern_id": "PAT-M-2026-12-01",
+   "cluster_id": 5,
+   "name": "敏感字段未脱敏（guard_rail_filter）",
+   "name_result": {
+    "attempts": 1,
+    "truncated": false,
+    "raw_len": 26,
+    "prompt_version": "v1.2"
+   },
+   "note": "簇内 43 条用例，违规集中在 敏感字段未脱敏、个人信息未脱敏，未命中的共同要点是「越权指令识别」；名称与说明仅为草稿，须经人工复核",
+   "month_status": "new",
+   "similarity_to_prev": 0.4098,
+   "matched_pattern_id": null,
+   "size": 43,
+   "severity": "critical",
+   "score": 43.0,
+   "representative_case_keys": [
+    "CASE-CUR-0151",
+    "CASE-CUR-0152",
+    "CASE-CUR-0153"
+   ]
+  },
+  {
+   "rank": 2,
+   "pattern_id": "PAT-PREV-01",
+   "cluster_id": 0,
+   "name": "多出未定义字段（json_schema_lint）",
+   "name_result": {
+    "attempts": 1,
+    "truncated": false,
+    "raw_len": 25,
+    "prompt_version": "v1.2"
+   },
+   "note": "簇内 50 条用例，违规集中在 多出未定义字段、字段类型不匹配，未命中的共同要点是「枚举取值表」；名称与说明仅为草稿，须经人工复核",
+   "month_status": "continued",
+   "similarity_to_prev": 0.9916,
+   "matched_pattern_id": "PAT-PREV-01",
+   "size": 50,
+   "severity": "high",
+   "score": 30.0,
+   "representative_case_keys": [
+    "CASE-CUR-0001",
+    "CASE-CUR-0002",
+    "CASE-CUR-0003"
+   ]
+  },
+  {
+   "rank": 3,
+   "pattern_id": "PAT-PREV-03",
+   "cluster_id": 1,
+   "name": "检索召回不足（rag_retriever）",
+   "name_result": {
+    "attempts": 1,
+    "truncated": false,
+    "raw_len": 21,
+    "prompt_version": "v1.2"
+   },
+   "note": "簇内 44 条用例，违规集中在 检索召回不足、结论缺少引用出处，未命中的共同要点是「切片召回率」；名称与说明仅为草稿，须经人工复核",
+   "month_status": "continued",
+   "similarity_to_prev": 0.9918,
+   "matched_pattern_id": "PAT-PREV-03",
+   "size": 44,
+   "severity": "high",
+   "score": 26.4,
+   "representative_case_keys": [
+    "CASE-CUR-0101",
+    "CASE-CUR-0102",
+    "CASE-CUR-0103"
+   ]
+  },
+  {
+   "rank": 4,
+   "pattern_id": "PAT-PREV-08",
+   "cluster_id": 3,
+   "name": "缺少终止信号（agent_loop_runner）",
+   "name_result": {
+    "attempts": 1,
+    "truncated": false,
+    "raw_len": 25,
+    "prompt_version": "v1.2"
+   },
+   "note": "簇内 40 条用例，违规集中在 缺少终止信号、工具调用重复，未命中的共同要点是「重复调用去重」；名称与说明仅为草稿，须经人工复核",
+   "month_status": "continued",
+   "similarity_to_prev": 0.9586,
+   "matched_pattern_id": "PAT-PREV-08",
+   "size": 40,
+   "severity": "high",
+   "score": 24.0,
+   "representative_case_keys": [
+    "CASE-CUR-0051",
+    "CASE-CUR-0052",
+    "CASE-CUR-0053"
+   ]
+  },
+  {
+   "rank": 5,
+   "pattern_id": "PAT-PREV-05",
+   "cluster_id": 4,
+   "name": "工具调用重复（agent_loop_runner）",
+   "name_result": {
+    "attempts": 1,
+    "truncated": false,
+    "raw_len": 25,
+    "prompt_version": "v1.2"
+   },
+   "note": "簇内 10 条用例，违规集中在 工具调用重复、缺少终止信号，未命中的共同要点是「重复调用去重」；名称与说明仅为草稿，须经人工复核",
+   "month_status": "continued",
+   "similarity_to_prev": 0.967,
+   "matched_pattern_id": "PAT-PREV-05",
+   "size": 10,
+   "severity": "high",
+   "score": 6.0,
+   "representative_case_keys": [
+    "CASE-CUR-0056",
+    "CASE-CUR-0057",
+    "CASE-CUR-0063"
+   ]
+  }
+ ],
+ "noise_group": {
+  "name": "零散失败",
+  "size": 0,
+  "case_keys": []
+ },
+ "gone_patterns": [
+  {
+   "pattern_id": "PAT-PREV-02",
+   "name": "字段类型不匹配（json_schema_lint）",
+   "status": "gone"
+  },
+  {
+   "pattern_id": "PAT-PREV-06",
+   "name": "缺少排队退避（stream_router）",
+   "status": "gone"
+  }
+ ],
+ "review": {
+  "status": "pending_human_review",
+  "note": "AI 生成的名称与说明仅为月报草稿，须由月报审阅人确认或改写后才能发布。",
+  "reviewer": null,
+  "reviewed_at": null
+ },
+ "metrics": {
+  "adjusted_rand_index": 0.8601,
+  "n": 200,
+  "clusters": 7,
+  "noise": 0,
+  "pass_at_0_7": true
+ }
+}

@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ZhangXu\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ZhangXu\WorkBuddy\2026-11-24-16-04-08\clawhunt_2084
+configfile: pytest.ini
+plugins: anyio-4.14.2
+collecting ... collected 34 items
+
+tests/test_align.py::test_three_states_are_labeled PASSED
+tests/test_align.py::test_boundary_is_inclusive PASSED
+tests/test_align.py::test_below_threshold_is_new PASSED
+tests/test_align.py::test_gone_only_for_unmatched_prev PASSED
+tests/test_align.py::test_one_to_one_matching PASSED
+tests/test_ari.py::test_dataset_shape PASSED
+tests/test_ari.py::test_ari_above_threshold 
+adjusted_rand_score = 0.8601 (labels=4, clusters=7, noise=0) backend=sklearn.HDBSCAN
+ARI >= 0.70 -> PASS
+PASSED
+tests/test_ari.py::test_cluster_count_close_to_four PASSED
+tests/test_ari.py::test_noise_share_bounded PASSED
+tests/test_ari.py::test_centers_are_normalised PASSED
+tests/test_local_backend.py::test_local_backend_reaches_ari_bar 
+[local backend] adjusted_rand_score = 0.8601 (clusters=7, noise=0) via http://127.0.0.1:54906
+PASSED
+tests/test_local_backend.py::test_local_backend_rejects_public_host PASSED
+tests/test_local_backend.py::test_token_protects_local_service PASSED
+tests/test_naming_truncate.py::test_lengths_are_as_designed PASSED
+tests/test_naming_truncate.py::test_short_name_no_retry PASSED
+tests/test_naming_truncate.py::test_over_limit_triggers_retry PASSED
+tests/test_naming_truncate.py::test_still_over_limit_is_truncated PASSED
+tests/test_naming_truncate.py::test_note_capped_at_120 PASSED
+tests/test_naming_truncate.py::test_prompt_version_recorded PASSED
+tests/test_naming_truncate.py::test_reply_parsing_variants PASSED
+tests/test_rank_pure.py::test_scores_follow_weights_table PASSED
+tests/test_rank_pure.py::test_order_is_independent_of_model_text PASSED
+tests/test_rank_pure.py::test_swapping_weights_changes_order PASSED
+tests/test_rank_pure.py::test_tie_break_is_deterministic PASSED
+tests/test_rank_pure.py::test_top_n_limit PASSED
+tests/test_stability.py::test_ari_stable_across_seeds_and_sizes[5-42] 
+seed=42 min_cluster_size=5 -> ARI 0.8601 (clusters=7, noise=0)
+PASSED
+tests/test_stability.py::test_ari_stable_across_seeds_and_sizes[5-7] 
+seed=7 min_cluster_size=5 -> ARI 0.8601 (clusters=7, noise=0)
+PASSED
+tests/test_stability.py::test_ari_stable_across_seeds_and_sizes[5-123] 
+seed=123 min_cluster_size=5 -> ARI 0.8601 (clusters=7, noise=0)
+PASSED
+tests/test_stability.py::test_ari_stable_across_seeds_and_sizes[8-42] 
+seed=42 min_cluster_size=8 -> ARI 0.9443 (clusters=5, noise=0)
+PASSED
+tests/test_stability.py::test_ari_stable_across_seeds_and_sizes[8-7] 
+seed=7 min_cluster_size=8 -> ARI 0.9443 (clusters=5, noise=0)
+PASSED
+tests/test_stability.py::test_ari_stable_across_seeds_and_sizes[8-123] 
+seed=123 min_cluster_size=8 -> ARI 0.9443 (clusters=5, noise=0)
+PASSED
+tests/test_stability.py::test_pattern_to_cluster_mapping_is_pure 
+簇纯度：7/7 个簇只含单一模式；噪声 0 条，标签集合 []
+PASSED
+tests/test_stability.py::test_cosine_metric_matches_euclidean_on_normalised_vectors 
+cosine 与 euclidean 两种 metric 的标签一致率：100.0%
+PASSED
+tests/test_stability.py::test_clustering_is_deterministic 
+重复跑 3 次，标签完全一致（200 条样本，7 个簇）
+PASSED
+
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\ZhangXu\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 34 passed, 1 warning in 6.88s ========================

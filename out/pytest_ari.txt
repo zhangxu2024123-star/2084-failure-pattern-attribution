@@ -1,0 +1,3 @@
+adjusted_rand_score = 0.8601 (labels=4, clusters=7, noise=0) backend=sklearn.HDBSCAN
+ARI >= 0.70 -> PASS
+22 passed, 1 warning in 4.18s
